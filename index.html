@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tr3bLe Beats - Online Beat Store</title>
+    <style>
+        /* Modern Dark Mode Design */
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --card-bg: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --accent: #00d4ff;
+            --accent-hover: #00a8cc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), #ff6bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://via.placeholder.com/1920x600?text=Dark+Modern+Hero+Background');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin: 0 0 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .filters {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--bg-secondary);
+        }
+
+        .filters label {
+            font-size: 18px;
+            margin-right: 15px;
+            color: var(--text-secondary);
+        }
+
+        .filters select {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            min-width: 200px;
+            cursor: pointer;
+        }
+
+        .beats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .beat-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .beat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .beat-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .beat-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .beat-info {
+            padding: 20px;
+        }
+
+        .beat-card h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .beat-card .genre {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .beat-card audio {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .beat-card .controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .beat-card button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .play-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .play-btn:hover {
+            background-color: #2a2a2a;
+        }
+
+        .buy-btn {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        footer {
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Tr3bLe Beats</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Beats</a></li>
+                <li><a href="#">Licenses</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Tr3bLe Beats</h1>
+        <p>Premium instrumentals for every vibe. High-quality beats in all your favorite genres.</p>
+    </section>
+
+    <section class="filters">
+        <label for="genre-filter">Filter by Genre:</label>
+        <select id="genre-filter">
+            <option value="all">All Genres</option>
+        </select>
+    </section>
+
+    <section class="beats-grid" id="beats-grid">
+        <!-- Dynamic beat cards inserted here -->
+    </section>
+
+    <footer>
+        &copy; 2025 Tr3bLe Beats. Premium Instrumentals for Creators Worldwide.
+    </footer>
+
+    <script>
+        // Beats data with your requested genres
+        const beats = [
+            { title: "Street Anthem", genre: "Dancehall", cover: "covers/Street Anthem.jpg", mp3: "beats/Street Anthem.mp3" },
+            { title: "Lagos Nights", genre: "Afrobeats", cover: "covers/lagos nights.jpg", mp3: "beats/lagos nights.mp3" },
+            { title: "Golden Era Flow", genre: "Boom Bap Old School", cover: "covers/Golden Era Flow.jpg", mp3: "beats/Golden Era Flow.mp3" },
+            { title: "NY Drill Energy", genre: "Drill", cover: "covers/NY Drill Energy.jpg", mp3: "beats/NY Drill Energy.mp3" },
+            { title: "Dancehall Afrobeats", genre: "Afrobeats", cover: "covers/Dancehall Afrobeats.jpg", mp3: "beats/Dancehall Afrobeats.mp3" },
+            
+            { title: "Midnight Vibes", genre: "RnB", cover: "https://via.placeholder.com/400x240?text=RnB+Cover", mp3: "https://example.com/beats/rnb1.mp3" },
+            { title: "Emotional Trapsoul", genre: "Trapsoul", cover: "https://via.placeholder.com/400x240?text=Trapsoul+Cover", mp3: "https://example.com/beats/trapsoul1.mp3" },
+            { title: "Congo Rhumba Groove", genre: "Rhumba", cover: "https://via.placeholder.com/400x240?text=Rhumba+Cover", mp3: "https://example.com/beats/rhumba1.mp3" },
+            { title: "Radio Hit 2025", genre: "Pop", cover: "https://via.placeholder.com/400x240?text=Pop+Cover", mp3: "https://example.com/beats/pop1.mp3" },
+            { title: "Island Reggae Chill", genre: "Reggae", cover: "https://via.placeholder.com/400x240?text=Reggae+Cover", mp3: "https://example.com/beats/reggae1.mp3" },
+            { title: "Southern Country Roads", genre: "Country", cover: "https://via.placeholder.com/400x240?text=Country+Cover", mp3: "https://example.com/beats/country1.mp3" },
+            { title: "Piano Amapiano Heat", genre: "Amapiano", cover: "https://via.placeholder.com/400x240?text=Amapiano+Cover", mp3: "https://example.com/beats/amapiano1.mp3" },
+            { title: "Hard Hiphop Banger", genre: "HipHop", cover: "https://via.placeholder.com/400x240?text=HipHop+2+Cover", mp3: "https://example.com/beats/hiphop2.mp3" },
+            { title: "90s Boom Bap", genre: "Boom Bap Old School", cover: "https://via.placeholder.com/400x240?text=Boom+Bap+2+Cover", mp3: "https://example.com/beats/boombap2.mp3" },
+            { title: "Smooth Trapsoul Melody", genre: "Trapsoul", cover: "https://via.placeholder.com/400x240?text=Trapsoul+2+Cover", mp3: "https://example.com/beats/trapsoul2.mp3" }
+        ];
+
+        // Get unique genres and sort alphabetically
+        const uniqueGenres = [...new Set(beats.map(beat => beat.genre))].sort((a, b) => a.localeCompare(b));
+
+        // Populate the genre dropdown immediately
+        const genreFilter = document.getElementById('genre-filter');
+        uniqueGenres.forEach(genre => {
+            const option = document.createElement('option');
+            option.value = genre;
+            option.textContent = genre;
+            genreFilter.appendChild(option);
+        });
+
+        // Render beats function
+        function renderBeats(filteredBeats) {
+            const grid = document.getElementById('beats-grid');
+            grid.innerHTML = '';
+
+            filteredBeats.forEach(beat => {
+                const card = document.createElement('div');
+                card.classList.add('beat-card');
+
+                const safeId = beat.title.replace(/\s+/g, '-').toLowerCase();
+
+                card.innerHTML = `
+                    <img src="${beat.cover}" alt="${beat.title}">
+                    <div class="beat-info">
+                        <h3>${beat.title}</h3>
+                        <p class="genre">${beat.genre}</p>
+                        <audio id="audio-${safeId}" controls preload="none">
+                            <source src="${beat.mp3}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <div class="controls">
+                            <button class="play-btn" onclick="playAudio('${safeId}')">Play Preview</button>
+                            <button class="buy-btn">Buy License</button>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Play audio enhancement (pauses others when one plays)
+        function playAudio(id) {
+            const audio = document.getElementById(`audio-${id}`);
+            if (audio.paused) {
+                document.querySelectorAll('audio').forEach(a => {
+                    if (a.id !== `audio-${id}`) a.pause();
+                });
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+
+        // Initial render of all beats
+        renderBeats(beats);
+
+        // Genre filter listener
+        genreFilter.addEventListener('change', (e) => {
+            const selected = e.target.value;
+            if (selected === 'all') {
+                renderBeats(beats);
+            } else {
+                const filtered = beats.filter(b => b.genre === selected);
+                renderBeats(filtered);
+            }
+        });
+    </script>
+</body>
+</html>
